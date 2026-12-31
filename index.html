@@ -2519,5 +2519,14 @@
       renderAll();
     })();
   </script>
+  <script>
+  if (!new URLSearchParams(location.search).has('edit')) {
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn.textContent.trim().includes('Edit Mode')) {
+        btn.style.display = 'none';
+      }
+    });
+  }
+</script>
 </body>
 </html>
