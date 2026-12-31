@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ariful Islam Azam — Mechanical Engineer Portfolio (v2)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --max-w: 1120px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.6;
+      padding-bottom: 0;
+    }
+
+    body.edit-mode {
+      padding-bottom: 84px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-edit-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-edit-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-edit-toggle.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.75rem 1.25rem 1rem;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.55rem 0;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      scroll-margin-top: 64px;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      margin: 0.45rem 0 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 640px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      border-bottom: 1px solid var(--border);
+      padding: 4.75rem 0 4.25rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.15rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 1.1rem;
+      line-height: 1.4;
+    }
+
+    .hero-summary {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      margin: 0 0 1.75rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-panel-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 1rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .role-targets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .role-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+    }
+
+    /* About */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin: 0 0 1rem;
+    }
+
+    .about-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-highlights {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+
+    .about-highlights h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .highlight-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .highlight-list li {
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .highlight-bullet {
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* Work Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .exp-card, .edu-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .exp-role {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .exp-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+
+    .metric-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: -0.25rem 0 0.85rem;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 0.18rem 0.62rem;
+    }
+
+    .exp-bullets {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .exp-bullets li {
+      margin-bottom: 0.38rem;
+      position: relative;
+    }
+
+    .exp-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+
+    .project-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .project-card.featured {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 42%);
+    }
+
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 0.14rem 0.5rem;
+      white-space: nowrap;
+    }
+
+    .project-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .project-card h3 {
+      margin: 0 0 0.7rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .project-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      padding: 0.18rem 0.55rem;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin: 0 0 1.05rem;
+      flex: 1;
+    }
+
+    .project-takeaway {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .project-takeaway strong {
+      color: var(--accent);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 0.18rem;
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .edu-degree {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 0.25rem;
+    }
+
+    .edu-school {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 0.4rem;
+    }
+
+    .edu-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 0.9rem;
+    }
+
+    .edu-sub-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-sub-card h4 {
+      margin: 0 0 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .skill-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.32rem 0.72rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .chip-del {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      cursor: pointer;
+      padding: 0;
+      margin-left: 0.1rem;
+      font-size: 0.95rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    body.edit-mode .chip-del {
+      display: inline-flex;
+    }
+
+    .add-chip-row {
+      display: none;
+      margin-top: 0.9rem;
+      gap: 0.5rem;
+    }
+
+    body.edit-mode .add-chip-row {
+      display: flex;
+    }
+
+    .inline-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.42rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .inline-input:focus {
+      outline: 2px solid var(--accent-border);
+      border-color: var(--accent);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .contact-item-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .contact-item-val {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .contact-form {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--accent-border);
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1.75rem 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Edit Mode UI — strictly hidden unless body.edit-mode is active */
+    .edit-only {
+      display: none !important;
+    }
+
+    .edit-only-block {
+      display: none !important;
+    }
+
+    body.edit-mode .edit-only {
+      display: inline-flex !important;
+    }
+
+    body.edit-mode .edit-only-block {
+      display: block !important;
+    }
+
+    body.edit-mode [data-editable] {
+      outline: 1.5px dashed rgba(29, 78, 216, 0.45);
+      outline-offset: 2px;
+      border-radius: 4px;
+      cursor: text;
+      transition: background 0.15s ease, outline-color 0.15s ease;
+    }
+
+    body.edit-mode [data-editable]:hover {
+      background: rgba(239, 246, 255, 0.7);
+      outline-color: var(--accent);
+    }
+
+    body.edit-mode [data-editable]:focus {
+      outline: 2px solid var(--accent);
+      background: #fff;
+    }
+
+    .edit-toolbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #f8fafc;
+      border-top: 1px solid #334155;
+      padding: 0.75rem 1.25rem;
+      display: none;
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.2);
+    }
+
+    body.edit-mode .edit-toolbar {
+      display: block;
+    }
+
+    .edit-toolbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .edit-toolbar-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .edit-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-btn {
+      padding: 0.42rem 0.78rem;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .toolbar-btn:hover {
+      background: #334155;
+    }
+
+    .toolbar-btn.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .toolbar-btn.primary:hover {
+      background: #1d4ed8;
+    }
+
+    .toolbar-btn.success {
+      background: #059669;
+      border-color: #059669;
+    }
+
+    .toolbar-btn.success:hover {
+      background: #047857;
+    }
+
+    .toolbar-btn.danger {
+      background: #7f1d1d;
+      border-color: #991b1b;
+    }
+
+    .toolbar-btn.danger:hover {
+      background: #991b1b;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 1.5rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.25rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      right: 1.25rem;
+      z-index: 70;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-card,
+      .edu-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 3.25rem 0 2.75rem;
+      }
+
+      section {
+        padding: 3.25rem 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Clean Print Stylesheet (Recruiter Resume Export) */
+    @media print {
+      .navbar,
+      .edit-toolbar,
+      .filter-bar,
+      .contact-form,
+      .hero-actions,
+      .btn,
+      .edit-only,
+      .edit-only-block,
+      .chip-del,
+      .add-chip-row,
+      .toast,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+        padding-bottom: 0 !important;
+      }
+
+      section, .hero {
+        padding: 1.5rem 0 !important;
+        border: none !important;
+        background: #fff !important;
+      }
+
+      .project-card, .exp-card, .edu-card, .edu-sub-card, .skill-card, .about-card, .hero-panel {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Embedded Editable State -->
+  <script id="portfolio-data" type="application/json">
+{
+  "profile": {
+    "initials": "AA",
+    "name": "Ariful Islam Azam",
+    "status": "Dubuque, Iowa · Open to Relocation",
+    "headline": "Mechanical Engineer",
+    "summary": "Mechanical Engineering graduate with hands-on experience in mechanical design, CAD modeling, additive manufacturing, industrial robotics, and automated production equipment. Proficient in SolidWorks and experienced with mechanical systems, 3D printing, and manufacturing processes. Skilled in troubleshooting equipment, developing mechanical models, supporting production operations, and improving workflow efficiency.",
+    "location": "Dubuque, Iowa · Open to Relocation",
+    "email": "arifulislamazam@gmail.com",
+    "phone": "(563) 307-9667",
+    "linkedin": "https://www.linkedin.com/in/arifulazam",
+    "resumeUrl": "",
+    "targetRoles": [
+      "Mechanical Engineer",
+      "Manufacturing Engineer",
+      "Process Engineer",
+      "CAD Drafter"
+    ],
+    "stats": [
+      {
+        "value": "900+",
+        "label": "Components / Shift"
+      },
+      {
+        "value": "99%",
+        "label": "Part Accuracy"
+      },
+      {
+        "value": "15%",
+        "label": "Downtime Reduced"
+      },
+      {
+        "value": "20%",
+        "label": "Less Manual Handling"
+      }
+    ]
+  },
+  "about": {
+    "paragraphs": [
+      "Mechanical Engineering graduate from Loras College (December 2026) based in Dubuque, Iowa and open to relocation. My background blends mechanical design, CAD modeling, and additive manufacturing with hands-on experience operating industrial FANUC robotics and automated production equipment.",
+      "Strong problem-solving abilities with an interest in supporting product design and development through CAD modeling, prototyping, and additive manufacturing to develop effective engineering solutions. I focus on troubleshooting equipment, maintaining high part accuracy, and streamlining workflows to keep production reliable and efficient."
+    ],
+    "highlights": [
+      "900+ steel & aluminum components/shift on FANUC robotic systems",
+      "15% downtime reduction & 99% part accuracy at Klauer Manufacturing",
+      "20% manual handling reduction & 98% on-time fulfillment at Nordstrom",
+      "SolidWorks, FreeCAD, Tinkercad, CREO & FDM 3D printing prototyping"
+    ]
+  },
+  "skillGroups": [
+    {
+      "id": "sg-cad",
+      "title": "CAD & Design",
+      "items": [
+        "SolidWorks",
+        "FreeCAD",
+        "Tinkercad",
+        "CREO"
+      ]
+    },
+    {
+      "id": "sg-robotics",
+      "title": "Robotics & Automation",
+      "items": [
+        "FANUC Robotics",
+        "Robotic Systems Operation",
+        "Automated Manufacturing Equipment"
+      ]
+    },
+    {
+      "id": "sg-mech",
+      "title": "Mechanical Systems",
+      "items": [
+        "Equipment Troubleshooting",
+        "Mechanical Components",
+        "Manufacturing Processes",
+        "3D Printing"
+      ]
+    },
+    {
+      "id": "sg-controls",
+      "title": "Engineering & Controls",
+      "items": [
+        "MATLAB",
+        "C++",
+        "Arduino",
+        "Control Systems",
+        "PID Control"
+      ]
+    },
+    {
+      "id": "sg-tools",
+      "title": "Tools",
+      "items": [
+        "Microsoft Office",
+        "Outlook",
+        "PrusaSlicer",
+        "BambuLab",
+        "Qidi Plus",
+        "Sovol"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-shoe-sole",
+      "featured": true,
+      "title": "3D-Printed Athletic Shoe Sole Development",
+      "meta": "Featured Engineering Project · Additive Manufacturing",
+      "tags": [
+        "3D Printing",
+        "FDM",
+        "TPU",
+        "Prototyping"
+      ],
+      "description": "Designed and prototyped custom 3D-printed wrestling shoe soles using flexible TPU material to explore durability, traction, and geometry optimization for athletic use.",
+      "takeaway": "Tested different 3D printing settings using FDM 3D printers to improve performance, layer adhesion, and overall print quality."
+    },
+    {
+      "id": "proj-water-friend",
+      "featured": true,
+      "title": "Water Friend – Flood Emergency Survival Capsule",
+      "meta": "Featured Engineering Project · Mechanical Design",
+      "tags": [
+        "Mechanical Design",
+        "Prototyping",
+        "Buoyancy"
+      ],
+      "description": "Designed and prototyped a buoyant flood-emergency survival capsule engineered to keep occupants safely afloat during severe flood events.",
+      "takeaway": "Applied Archimedes' principle to balance buoyancy and weight distribution, improving overall capsule stability in water."
+    },
+    {
+      "id": "proj-cfd",
+      "featured": false,
+      "title": "SolidWorks CFD Flow Simulation — Sphere Drag Analysis",
+      "meta": "Academic Lab · Fluid Mechanics Lab 9b · April 2025",
+      "tags": [
+        "SolidWorks",
+        "CFD",
+        "Fluid Mechanics"
+      ],
+      "description": "Simulated airflow around a 2-inch (0.0508 m) diameter sphere across 8 velocities (10–30 m/s) in SolidWorks Flow Simulation using standard air properties (1.225 kg/m³ density, 1.81×10⁻⁵ Pa·s viscosity) to evaluate drag force and Reynolds number behavior.",
+      "takeaway": "Compared simulated drag forces (Re > 50,000 at 15 m/s) against theoretical drag coefficient predictions (Cd ≈ 0.47) and diagnosed a coordinate-axis output mismatch (Z-axis vs. X-axis GG force) that caused elevated initial Cd readings."
+    },
+    {
+      "id": "proj-matlab-quiver",
+      "featured": false,
+      "title": "MATLAB Fluid Mechanics Visualization — 3D Velocity Vector Field",
+      "meta": "Academic Lab · Fluid Mechanics · IQ-SA2",
+      "tags": [
+        "MATLAB",
+        "Data Visualization",
+        "Fluid Mechanics"
+      ],
+      "description": "Developed a MATLAB script using meshgrid and quiver3 to model and plot a time-dependent 3D velocity vector field across a cubic domain (-10 to 10 on each axis) over five discrete time steps (t = 0 to 4), with exponentially decaying x-velocity and spatially varying y/z components.",
+      "takeaway": "Converted unsteady analytical velocity equations into clear volumetric visualizations showing temporal decay and directional flow distribution."
+    },
+    {
+      "id": "proj-arduino",
+      "featured": false,
+      "title": "Arduino & Electronics Lab — LED Forward-Bias Characterization",
+      "meta": "Academic Lab · EGR 116 / EM103 · Spring 2022",
+      "tags": [
+        "Arduino",
+        "Electronics",
+        "Excel"
+      ],
+      "description": "Wired a voltage-divider test rig with an Arduino analog input (Pin A0) and 13 series/parallel resistor combinations (100 Ω to 10 MΩ) to measure resistor voltage drop, LED voltage, and current while protecting microcontroller pins from overcurrent.",
+      "takeaway": "Applied Ohm's Law and 10-bit ADC conversion (Bit Level × 5.0 / 1023) to plot I–V curves in Excel and pinpoint the LED forward-bias transition region."
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-snap",
+      "role": "Mechanical Design & Additive Manufacturing Intern",
+      "company": "Snap Manufacturing",
+      "location": "Dubuque, Iowa",
+      "date": "January 2026 - May 2026",
+      "metrics": [
+        "CAD Modeling",
+        "FDM 3D Printing"
+      ],
+      "bullets": [
+        "Used SolidWorks, FreeCAD, and Tinkercad to design and modify mechanical components",
+        "Set up, operated, and monitored FDM 3D printers to support daily manufacturing and prototyping operations",
+        "Troubleshot printing issues and adjusted machine settings to improve print quality and production reliability",
+        "Performed part finishing and quality checks to ensure components met design requirements"
+      ]
+    },
+    {
+      "id": "exp-nordstrom",
+      "role": "Warehouse Associate",
+      "company": "Nordstrom",
+      "location": "Dubuque, Iowa",
+      "date": "June 2024 – August 2025",
+      "metrics": [
+        "20% less manual handling",
+        "98% on-time fulfillment"
+      ],
+      "bullets": [
+        "Improved workflow efficiency by reducing manual handling by 20% and supporting 98% on-time order fulfillment"
+      ]
+    },
+    {
+      "id": "exp-klauer",
+      "role": "Manufacturing Associate",
+      "company": "Klauer Manufacturing",
+      "location": "Dubuque, Iowa",
+      "date": "May 2022 – August 2023",
+      "metrics": [
+        "900+ components/shift",
+        "15% downtime reduction",
+        "99% part accuracy"
+      ],
+      "bullets": [
+        "Operated, monitored, and maintained FANUC robotic systems used in steel and aluminum manufacturing operations, supporting production of 900+ components per shift",
+        "Troubleshot robotic equipment & production issues with engineering support, helping reduce downtime by 15%",
+        "Performed routine equipment monitoring & adjustments to maintain 99% part accuracy & production quality",
+        "Worked with engineers to identify equipment issues, improve production reliability, and maintain efficient operations"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "Bachelor of Science in Mechanical Engineering",
+    "school": "Loras College",
+    "location": "Dubuque, Iowa",
+    "graduation": "December 2026",
+    "details": [
+      "Core focus: mechanical design, CAD modeling, additive manufacturing, industrial robotics, and fluid mechanics",
+      "Applied lab experience with SolidWorks Flow Simulation, MATLAB, Arduino, and FDM 3D prototyping"
+    ],
+    "leadershipTitle": "Key Impact Metrics",
+    "leadershipItems": [
+      "900+ components per shift supported on FANUC robotic manufacturing lines",
+      "15% downtime reduction through collaborative robotic equipment troubleshooting",
+      "99% part accuracy and production quality maintained via routine adjustments",
+      "20% reduction in manual handling & 98% on-time order fulfillment"
+    ]
+  }
+}
+  </script>
+
+  <!-- Navigation: Hero -> About -> Work Experience -> Projects -> Education -> Technical Skills -> Contact -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="nav-initials">AA</span>
+        <span id="nav-name">Ariful Islam Azam</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" class="btn-edit-toggle" id="toggle-edit-btn" title="Toggle inline editing mode">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span id="edit-btn-label">Edit Mode</span>
+        </button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-editable="profile.status" id="hero-status"></span>
+          </div>
+          <h1 data-editable="profile.name" id="hero-name"></h1>
+          <p class="hero-role" data-editable="profile.headline" id="hero-headline"></p>
+          <p class="hero-summary" data-editable="profile.summary" id="hero-summary"></p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Contact Me</a>
+            <button type="button" class="btn btn-secondary" id="download-resume-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Resume / Print
+            </button>
+            <a href="#projects" class="btn btn-ghost">View Projects</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Engineering Snapshot">
+          <p class="hero-panel-title">Engineering Snapshot</p>
+          <div class="stat-grid" id="hero-stats"></div>
+          <p class="hero-panel-title" style="margin-bottom:0.6rem;">Target Roles</p>
+          <div class="role-targets" id="hero-roles"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Profile</div>
+            <h2 class="section-title">About Me</h2>
+          </div>
+        </div>
+        <div class="about-card">
+          <div id="about-paragraphs"></div>
+          <div class="about-highlights">
+            <h3>Key Highlights</h3>
+            <ul class="highlight-list" id="about-highlights"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Work Experience -->
+    <section id="experience" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Background</div>
+            <h2 class="section-title">Work Experience</h2>
+            <p class="section-subtitle">Hands-on CAD design, FDM additive manufacturing, FANUC industrial robotics, and automated operations.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm edit-only" id="add-exp-btn">+ Add Experience</button>
+        </div>
+        <div class="timeline" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- 4. Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Engineering &amp; Analysis</div>
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">Featured additive manufacturing &amp; mechanical design prototypes, plus selected academic lab analyses.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm edit-only" id="add-project-btn">+ Add Project</button>
+        </div>
+        <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by skill"></div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Education -->
+    <section id="education" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Academic Foundation</div>
+            <h2 class="section-title">Education</h2>
+          </div>
+        </div>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <h3 class="edu-degree" data-editable="education.degree" id="edu-degree"></h3>
+            <p class="edu-school" data-editable="education.school" id="edu-school"></p>
+            <p class="edu-meta"><span data-editable="education.location" id="edu-location"></span> · <span data-editable="education.graduation" id="edu-graduation"></span></p>
+            <ul class="exp-bullets" id="edu-details"></ul>
+          </div>
+          <div class="edu-sub-card">
+            <h4 data-editable="education.leadershipTitle" id="edu-leadership-title"></h4>
+            <ul class="exp-bullets" id="edu-leadership-items"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Technical Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Capabilities</div>
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">Grouped across CAD &amp; design, robotics &amp; automation, mechanical systems, controls, and software tools.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm edit-only" id="add-skill-group-btn">+ Add Skill Group</button>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Contact -->
+    <section id="contact" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Get In Touch</div>
+            <h2 class="section-title">Contact</h2>
+            <p class="section-subtitle">Open to full-time Mechanical, Manufacturing, Process, and CAD engineering roles.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-list">
+            <div class="contact-item">
+              <div>
+                <div class="contact-item-label">Email</div>
+                <a class="contact-item-val" id="contact-email-link" data-editable="profile.email"></a>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-email-btn">Copy</button>
+            </div>
+            <div class="contact-item">
+              <div>
+                <div class="contact-item-label">Phone</div>
+                <div class="contact-item-val" id="contact-phone" data-editable="profile.phone"></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div>
+                <div class="contact-item-label">LinkedIn</div>
+                <a class="contact-item-val" id="contact-linkedin-link" target="_blank" rel="noopener noreferrer" data-editable="profile.linkedin"></a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div>
+                <div class="contact-item-label">Location</div>
+                <div class="contact-item-val" id="contact-location" data-editable="profile.location"></div>
+              </div>
+            </div>
+            <div class="contact-item edit-only-block">
+              <div class="contact-item-label" style="margin-bottom:0.35rem;">Optional Resume PDF URL (for Download Button)</div>
+              <input type="url" class="inline-input" style="width:100%;" id="resume-url-input" placeholder="https://example.com/Ariful_Azam_Resume.pdf" />
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="cf-name">Your Name</label>
+              <input type="text" id="cf-name" class="form-control" placeholder="Jane Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-email">Your Email</label>
+              <input type="email" id="cf-email" class="form-control" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-subject">Subject / Role</label>
+              <input type="text" id="cf-subject" class="form-control" placeholder="Mechanical Engineer Opportunity" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" class="form-control" placeholder="Hi Ariful, we'd love to connect about..." required></textarea>
+            </div>
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Open Email Draft</button>
+              <button type="button" class="btn btn-secondary" id="copy-msg-btn">Copy Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="footer-year"></span> <span id="footer-name">Ariful Islam Azam</span> · <span id="footer-location">Dubuque, Iowa · Open to Relocation</span></div>
+      <div>Built as a standalone single-file portfolio · Zero build steps required</div>
+    </div>
+  </footer>
+
+  <!-- Edit Toolbar -->
+  <div class="edit-toolbar" role="region" aria-label="Edit Mode Controls">
+    <div class="edit-toolbar-inner">
+      <div class="edit-toolbar-status">
+        <span>&#9998; Edit Mode On</span>
+        <span style="color:#94a3b8;font-weight:400;">Click any dashed text to edit directly</span>
+      </div>
+      <div class="edit-toolbar-actions">
+        <button type="button" class="toolbar-btn" id="tb-add-project">+ Project</button>
+        <button type="button" class="toolbar-btn" id="tb-add-exp">+ Experience</button>
+        <button type="button" class="toolbar-btn" id="tb-save">Save Changes</button>
+        <button type="button" class="toolbar-btn success" id="tb-export">Export index.html</button>
+        <button type="button" class="toolbar-btn danger" id="tb-reset">Reset Default</button>
+        <button type="button" class="toolbar-btn primary" id="tb-done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable In-Page Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "ariful_portfolio_v3";
+      // Edit Mode strictly defaults to OFF on every initial page load
+      let isEditMode = false;
+      document.body.classList.remove("edit-mode");
+
+      let state = loadInitialState();
+      let activeFilter = "All";
+
+      function getEmbeddedState() {
+        const el = document.getElementById("portfolio-data");
+        return JSON.parse(el.textContent);
+      }
+
+      function loadInitialState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.profile && Array.isArray(parsed.projects)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // Ignore storage access errors in restricted previews
+        }
+        return getEmbeddedState();
+      }
+
+      function persistState(silent) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (!silent) showToast("Changes saved locally.");
+        } catch (err) {
+          if (!silent) showToast("Edited in memory (use Export index.html to keep).");
+        }
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function setByPath(obj, path, value) {
+        const parts = path.split(".");
+        let curr = obj;
+        for (let i = 0; i < parts.length - 1; i++) {
+          curr = curr[parts[i]];
+        }
+        curr[parts[parts.length - 1]] = value;
+      }
+
+      function getByPath(obj, path) {
+        return path.split(".").reduce((acc, k) => (acc ? acc[k] : ""), obj);
+      }
+
+      function makeInitials(name) {
+        const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "AA";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function renderAll() {
+        // Nav & Hero
+        document.title = state.profile.name + " — " + state.profile.headline + " Portfolio (v2)";
+        document.getElementById("nav-name").textContent = state.profile.name;
+        document.getElementById("nav-initials").textContent = makeInitials(state.profile.name);
+        document.getElementById("hero-status").textContent = state.profile.status;
+        document.getElementById("hero-name").textContent = state.profile.name;
+        document.getElementById("hero-headline").textContent = state.profile.headline;
+        document.getElementById("hero-summary").textContent = state.profile.summary;
+
+        // Stats
+        const statsEl = document.getElementById("hero-stats");
+        statsEl.innerHTML = state.profile.stats
+          .map(
+            (s, i) => `
+          <div class="stat-box">
+            <div class="stat-value" data-editable="profile.stats.${i}.value">${escapeHtml(s.value)}</div>
+            <div class="stat-label" data-editable="profile.stats.${i}.label">${escapeHtml(s.label)}</div>
+          </div>`
+          )
+          .join("");
+
+        // Target Roles
+        const rolesEl = document.getElementById("hero-roles");
+        rolesEl.innerHTML = state.profile.targetRoles
+          .map((r, i) => `<span class="role-chip" data-editable="profile.targetRoles.${i}">${escapeHtml(r)}</span>`)
+          .join("");
+
+        // About
+        const aboutParaEl = document.getElementById("about-paragraphs");
+        aboutParaEl.innerHTML = state.about.paragraphs
+          .map((p, i) => `<p class="about-text" data-editable="about.paragraphs.${i}">${escapeHtml(p)}</p>`)
+          .join("");
+
+        const highlightsEl = document.getElementById("about-highlights");
+        highlightsEl.innerHTML = state.about.highlights
+          .map(
+            (h, i) => `
+          <li>
+            <span class="highlight-bullet">&#9656;</span>
+            <span data-editable="about.highlights.${i}">${escapeHtml(h)}</span>
+          </li>`
+          )
+          .join("");
+
+        // Work Experience
+        const expEl = document.getElementById("experience-list");
+        expEl.innerHTML = state.experience
+          .map(
+            (exp, eIdx) => `
+          <article class="exp-card">
+            <div class="card-top-row">
+              <h3 class="exp-role" data-editable="experience.${eIdx}.role">${escapeHtml(exp.role)}</h3>
+              <div style="display:flex;align-items:center;gap:0.4rem;">
+                <span class="exp-date" data-editable="experience.${eIdx}.date">${escapeHtml(exp.date)}</span>
+                <button type="button" class="btn btn-danger btn-sm edit-only" data-action="delete-exp" data-idx="${eIdx}">Delete</button>
+              </div>
+            </div>
+            <p class="exp-company">
+              <span data-editable="experience.${eIdx}.company">${escapeHtml(exp.company)}</span> ·
+              <span data-editable="experience.${eIdx}.location">${escapeHtml(exp.location)}</span>
+            </p>
+            ${Array.isArray(exp.metrics) && exp.metrics.length ? `<div class="metric-strip">${exp.metrics.map((m, mIdx) => `<span class="metric-pill" data-editable="experience.${eIdx}.metrics.${mIdx}">${escapeHtml(m)}</span>`).join("")}</div>` : ""}
+            <ul class="exp-bullets">
+              ${(exp.bullets || [])
+                .map(
+                  (b, bIdx) => `
+                <li>
+                  <span data-editable="experience.${eIdx}.bullets.${bIdx}">${escapeHtml(b)}</span>
+                  <button type="button" class="chip-del" data-action="delete-exp-bullet" data-eidx="${eIdx}" data-bidx="${bIdx}" aria-label="Remove bullet">&times;</button>
+                </li>`
+                )
+                .join("")}
+            </ul>
+            <form class="add-chip-row" data-action="add-exp-bullet" data-eidx="${eIdx}">
+              <input type="text" class="inline-input" placeholder="Add a bullet point..." aria-label="New bullet point" />
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form>
+          </article>`
+          )
+          .join("");
+
+        // Project Filters
+        const tagSet = new Set();
+        state.projects.forEach((p) => (p.tags || []).forEach((t) => tagSet.add(t)));
+        const filters = ["All", ...Array.from(tagSet)];
+        if (!filters.includes(activeFilter)) activeFilter = "All";
+
+        const filtersEl = document.getElementById("project-filters");
+        filtersEl.innerHTML = filters
+          .map(
+            (f) =>
+              `<button type="button" class="filter-btn ${f === activeFilter ? "active" : ""}" data-filter="${escapeHtml(f)}">${escapeHtml(f)}</button>`
+          )
+          .join("");
+
+        // Projects
+        const projectsEl = document.getElementById("projects-grid");
+        const visibleProjects = state.projects
+          .map((p, idx) => ({ p, idx }))
+          .filter(({ p }) => activeFilter === "All" || (p.tags || []).includes(activeFilter));
+
+        projectsEl.innerHTML = visibleProjects
+          .map(
+            ({ p, idx }) => `
+          <article class="project-card${p.featured ? " featured" : ""}">
+            <div class="project-meta">
+              <span style="display:inline-flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                ${p.featured ? `<span class="featured-badge">Featured</span>` : ""}
+                <span data-editable="projects.${idx}.meta">${escapeHtml(p.meta)}</span>
+              </span>
+              <button type="button" class="btn btn-danger btn-sm edit-only" data-action="delete-project" data-idx="${idx}">Delete</button>
+            </div>
+            <h3 data-editable="projects.${idx}.title">${escapeHtml(p.title)}</h3>
+            <div class="project-tags">
+              ${(p.tags || [])
+                .map(
+                  (t, tIdx) =>
+                    `<span class="project-tag" data-editable="projects.${idx}.tags.${tIdx}">${escapeHtml(t)}</span>`
+                )
+                .join("")}
+            </div>
+            <p class="project-desc" data-editable="projects.${idx}.description">${escapeHtml(p.description)}</p>
+            <div class="project-takeaway">
+              <strong>Key Takeaway</strong>
+              <span data-editable="projects.${idx}.takeaway">${escapeHtml(p.takeaway)}</span>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        // Education
+        document.getElementById("edu-degree").textContent = state.education.degree;
+        document.getElementById("edu-school").textContent = state.education.school;
+        document.getElementById("edu-location").textContent = state.education.location;
+        document.getElementById("edu-graduation").textContent = state.education.graduation;
+        document.getElementById("edu-details").innerHTML = state.education.details
+          .map((d, i) => `<li data-editable="education.details.${i}">${escapeHtml(d)}</li>`)
+          .join("");
+        document.getElementById("edu-leadership-title").textContent = state.education.leadershipTitle;
+        document.getElementById("edu-leadership-items").innerHTML = state.education.leadershipItems
+          .map((item, i) => `<li data-editable="education.leadershipItems.${i}">${escapeHtml(item)}</li>`)
+          .join("");
+
+        // Technical Skills
+        const skillsEl = document.getElementById("skills-grid");
+        skillsEl.innerHTML = state.skillGroups
+          .map(
+            (sg, gIdx) => `
+          <article class="skill-card" data-skill-group="${escapeHtml(sg.id)}">
+            <div class="skill-card-head">
+              <h3 data-editable="skillGroups.${gIdx}.title">${escapeHtml(sg.title)}</h3>
+              <button type="button" class="btn btn-danger btn-sm edit-only" data-action="delete-skill-group" data-gidx="${gIdx}" aria-label="Delete skill group">Remove</button>
+            </div>
+            <div class="skill-tags">
+              ${sg.items
+                .map(
+                  (item, iIdx) => `
+                <span class="skill-tag">
+                  <span data-editable="skillGroups.${gIdx}.items.${iIdx}">${escapeHtml(item)}</span>
+                  <button type="button" class="chip-del" data-action="delete-skill-item" data-gidx="${gIdx}" data-iidx="${iIdx}" aria-label="Remove ${escapeHtml(item)}">&times;</button>
+                </span>`
+                )
+                .join("")}
+            </div>
+            <form class="add-chip-row" data-action="add-skill-item" data-gidx="${gIdx}">
+              <input type="text" class="inline-input" placeholder="Add a skill..." aria-label="New skill name" />
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form>
+          </article>`
+          )
+          .join("");
+
+        // Contact
+        const emailLink = document.getElementById("contact-email-link");
+        emailLink.textContent = state.profile.email;
+        emailLink.href = isEditMode ? "javascript:void(0)" : "mailto:" + state.profile.email;
+
+        document.getElementById("contact-phone").textContent = state.profile.phone;
+
+        const liLink = document.getElementById("contact-linkedin-link");
+        liLink.textContent = state.profile.linkedin;
+        liLink.href = isEditMode ? "javascript:void(0)" : state.profile.linkedin;
+
+        document.getElementById("contact-location").textContent = state.profile.location;
+        document.getElementById("resume-url-input").value = state.profile.resumeUrl || "";
+
+        // Footer
+        document.getElementById("footer-year").textContent = new Date().getFullYear();
+        document.getElementById("footer-name").textContent = state.profile.name;
+        document.getElementById("footer-location").textContent = state.profile.location;
+
+        applyEditableAttributes();
+      }
+
+      function applyEditableAttributes() {
+        document.querySelectorAll("[data-editable]").forEach((el) => {
+          if (isEditMode) {
+            el.setAttribute("contenteditable", "true");
+            el.setAttribute("spellcheck", "true");
+          } else {
+            el.removeAttribute("contenteditable");
+            el.removeAttribute("spellcheck");
+          }
+        });
+      }
+
+      function setEditMode(enabled) {
+        isEditMode = Boolean(enabled);
+        document.body.classList.toggle("edit-mode", isEditMode);
+        const btn = document.getElementById("toggle-edit-btn");
+        btn.classList.toggle("active", isEditMode);
+        document.getElementById("edit-btn-label").textContent = isEditMode ? "Editing..." : "Edit Mode";
+        renderAll();
+        if (isEditMode) {
+          showToast("Edit Mode enabled — click any dashed text to edit.");
+        }
+      }
+
+      // Sync inline edits on blur
+      document.addEventListener(
+        "blur",
+        (e) => {
+          if (!isEditMode) return;
+          const el = e.target;
+          if (!el || !el.hasAttribute || !el.hasAttribute("data-editable")) return;
+          const path = el.getAttribute("data-editable");
+          const newVal = el.textContent.trim();
+          const oldVal = getByPath(state, path);
+          if (newVal !== oldVal) {
+            setByPath(state, path, newVal);
+            persistState(true);
+            if (path === "profile.name") {
+              document.getElementById("nav-name").textContent = newVal;
+              document.getElementById("nav-initials").textContent = makeInitials(newVal);
+              document.getElementById("footer-name").textContent = newVal;
+            }
+            if (path === "profile.location") {
+              document.getElementById("footer-location").textContent = newVal;
+            }
+          }
+        },
+        true
+      );
+
+      // Resume URL input
+      document.getElementById("resume-url-input").addEventListener("change", (e) => {
+        state.profile.resumeUrl = e.target.value.trim();
+        persistState(true);
+        showToast("Resume link updated.");
+      });
+
+      // Delegated clicks (filters, deletes)
+      document.addEventListener("click", (e) => {
+        const filterBtn = e.target.closest("[data-filter]");
+        if (filterBtn) {
+          activeFilter = filterBtn.getAttribute("data-filter");
+          renderAll();
+          return;
+        }
+
+        const actionEl = e.target.closest("[data-action]");
+        if (!actionEl) return;
+        const action = actionEl.getAttribute("data-action");
+
+        if (action === "delete-skill-item") {
+          const g = Number(actionEl.getAttribute("data-gidx"));
+          const i = Number(actionEl.getAttribute("data-iidx"));
+          state.skillGroups[g].items.splice(i, 1);
+          persistState(true);
+          renderAll();
+        } else if (action === "delete-skill-group") {
+          const g = Number(actionEl.getAttribute("data-gidx"));
+          state.skillGroups.splice(g, 1);
+          persistState(true);
+          renderAll();
+          showToast("Skill group removed.");
+        } else if (action === "delete-project") {
+          const idx = Number(actionEl.getAttribute("data-idx"));
+          state.projects.splice(idx, 1);
+          persistState(true);
+          renderAll();
+          showToast("Project deleted.");
+        } else if (action === "delete-exp") {
+          const idx = Number(actionEl.getAttribute("data-idx"));
+          state.experience.splice(idx, 1);
+          persistState(true);
+          renderAll();
+          showToast("Experience entry deleted.");
+        } else if (action === "delete-exp-bullet") {
+          const eIdx = Number(actionEl.getAttribute("data-eidx"));
+          const bIdx = Number(actionEl.getAttribute("data-bidx"));
+          state.experience[eIdx].bullets.splice(bIdx, 1);
+          persistState(true);
+          renderAll();
+        }
+      });
+
+      // Delegated inline form submits (add skill / add bullet)
+      document.addEventListener("submit", (e) => {
+        const form = e.target.closest("form[data-action]");
+        if (!form) return;
+        e.preventDefault();
+        const action = form.getAttribute("data-action");
+        const input = form.querySelector("input");
+        const val = input.value.trim();
+        if (!val) return;
+
+        if (action === "add-skill-item") {
+          const g = Number(form.getAttribute("data-gidx"));
+          state.skillGroups[g].items.push(val);
+          persistState(true);
+          renderAll();
+        } else if (action === "add-exp-bullet") {
+          const eIdx = Number(form.getAttribute("data-eidx"));
+          state.experience[eIdx].bullets.push(val);
+          persistState(true);
+          renderAll();
+        }
+      });
+
+      // Modal Helpers
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBody = document.getElementById("modal-body");
+
+      function openModal(title, html, onSubmit) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = html;
+        modalBackdrop.classList.add("open");
+        modalBackdrop.setAttribute("aria-hidden", "false");
+        const form = modalBody.querySelector("form");
+        if (form && onSubmit) {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            onSubmit(form);
+            closeModal();
+          });
+        }
+        const cancelBtn = modalBody.querySelector("[data-close-modal]");
+        if (cancelBtn) cancelBtn.addEventListener("click", closeModal);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        modalBackdrop.setAttribute("aria-hidden", "true");
+        modalBody.innerHTML = "";
+      }
+
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      function openAddProjectModal() {
+        openModal(
+          "Add Engineering Project",
+          `<form>
+            <div class="form-group">
+              <label for="mp-title">Project Title</label>
+              <input id="mp-title" name="title" class="form-control" placeholder="e.g., CNC Fixture CAD Assembly" required />
+            </div>
+            <div class="form-group">
+              <label for="mp-meta">Course / Context & Date</label>
+              <input id="mp-meta" name="meta" class="form-control" placeholder="e.g., CAD Design Lab · Fall 2025" required />
+            </div>
+            <div class="form-group">
+              <label for="mp-tags">Tags (comma-separated)</label>
+              <input id="mp-tags" name="tags" class="form-control" placeholder="SolidWorks, CAD, Manufacturing" required />
+            </div>
+            <div class="form-group">
+              <label for="mp-desc">Description</label>
+              <textarea id="mp-desc" name="description" class="form-control" placeholder="Briefly describe what you modeled, built, or analyzed." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="mp-takeaway">Key Takeaway</label>
+              <textarea id="mp-takeaway" name="takeaway" class="form-control" placeholder="Highlight the engineering result or lesson learned." required></textarea>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+              <button type="submit" class="btn btn-primary">Add Project</button>
+            </div>
+          </form>`,
+          (form) => {
+            const tags = form.tags.value
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean);
+            state.projects.unshift({
+              id: "proj-" + Date.now(),
+              featured: false,
+              title: form.title.value.trim(),
+              meta: form.meta.value.trim(),
+              tags: tags.length ? tags : ["Engineering"],
+              description: form.description.value.trim(),
+              takeaway: form.takeaway.value.trim()
+            });
+            persistState(true);
+            renderAll();
+            showToast("Project added.");
+          }
+        );
+      }
+
+      function openAddExpModal() {
+        openModal(
+          "Add Experience Entry",
+          `<form>
+            <div class="form-group">
+              <label for="me-role">Role / Title</label>
+              <input id="me-role" name="role" class="form-control" placeholder="e.g., Manufacturing Engineer Intern" required />
+            </div>
+            <div class="form-group">
+              <label for="me-company">Company</label>
+              <input id="me-company" name="company" class="form-control" placeholder="e.g., John Deere" required />
+            </div>
+            <div class="form-group">
+              <label for="me-loc">Location</label>
+              <input id="me-loc" name="location" class="form-control" placeholder="Dubuque, Iowa" required />
+            </div>
+            <div class="form-group">
+              <label for="me-date">Dates</label>
+              <input id="me-date" name="date" class="form-control" placeholder="May 2025 – Aug 2025" required />
+            </div>
+            <div class="form-group">
+              <label for="me-metrics">Highlight Metrics (comma-separated, optional)</label>
+              <input id="me-metrics" name="metrics" class="form-control" placeholder="e.g., 15% downtime reduction, 99% accuracy" />
+            </div>
+            <div class="form-group">
+              <label for="me-bullets">Bullet Points (one per line)</label>
+              <textarea id="me-bullets" name="bullets" class="form-control" placeholder="Reduced cycle time by...&#10;Created SolidWorks drawings for..." required></textarea>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+              <button type="submit" class="btn btn-primary">Add Experience</button>
+            </div>
+          </form>`,
+          (form) => {
+            const metrics = form.metrics.value
+              .split(",")
+              .map((m) => m.trim())
+              .filter(Boolean);
+            const bullets = form.bullets.value
+              .split("\n")
+              .map((b) => b.trim())
+              .filter(Boolean);
+            state.experience.unshift({
+              id: "exp-" + Date.now(),
+              role: form.role.value.trim(),
+              company: form.company.value.trim(),
+              location: form.location.value.trim(),
+              date: form.date.value.trim(),
+              metrics: metrics,
+              bullets: bullets.length ? bullets : ["Contributed to team goals and engineering deliverables."]
+            });
+            persistState(true);
+            renderAll();
+            showToast("Experience entry added.");
+          }
+        );
+      }
+
+      function openAddSkillGroupModal() {
+        openModal(
+          "Add Skill Group",
+          `<form>
+            <div class="form-group">
+              <label for="msg-title">Group Title</label>
+              <input id="msg-title" name="title" class="form-control" placeholder="e.g., Quality & Lean Methods" required />
+            </div>
+            <div class="form-group">
+              <label for="msg-items">Initial Skills (comma-separated)</label>
+              <input id="msg-items" name="items" class="form-control" placeholder="5S, Root Cause Analysis, GD&T" required />
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+              <button type="submit" class="btn btn-primary">Add Group</button>
+            </div>
+          </form>`,
+          (form) => {
+            const items = form.items.value
+              .split(",")
+              .map((i) => i.trim())
+              .filter(Boolean);
+            state.skillGroups.push({
+              id: "sg-" + Date.now(),
+              title: form.title.value.trim(),
+              items: items
+            });
+            persistState(true);
+            renderAll();
+            showToast("Skill group added.");
+          }
+        );
+      }
+
+      function openResetModal() {
+        openModal(
+          "Reset to Default Content?",
+          `<p style="margin:0;color:var(--text-secondary);font-size:0.94rem;">This clears your locally saved edits and restores the original embedded portfolio data.</p>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirm-reset-btn">Reset Content</button>
+          </div>`
+        );
+        document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {}
+          state = getEmbeddedState();
+          renderAll();
+          closeModal();
+          showToast("Portfolio reset to default.");
+        });
+      }
+
+      function exportStandaloneHtml() {
+        // Persist latest state before cloning
+        persistState(true);
+
+        const clone = document.documentElement.cloneNode(true);
+        const body = clone.querySelector("body");
+        if (body) {
+          body.classList.remove("edit-mode");
+          if (!body.className.trim()) body.removeAttribute("class");
+        }
+
+        const toggleBtn = clone.querySelector("#toggle-edit-btn");
+        if (toggleBtn) toggleBtn.classList.remove("active");
+        const label = clone.querySelector("#edit-btn-label");
+        if (label) label.textContent = "Edit Mode";
+
+        const modal = clone.querySelector("#modal-backdrop");
+        if (modal) {
+          modal.classList.remove("open");
+          modal.setAttribute("aria-hidden", "true");
+          const mb = modal.querySelector("#modal-body");
+          if (mb) mb.innerHTML = "";
+        }
+
+        const toast = clone.querySelector("#toast");
+        if (toast) toast.classList.remove("show");
+
+        // Ensure zero contenteditable / spellcheck flags in exported HTML
+        clone.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
+        clone.querySelectorAll("[spellcheck]").forEach((el) => el.removeAttribute("spellcheck"));
+
+        // Ensure exported contact links work properly
+        const cloneEmail = clone.querySelector("#contact-email-link");
+        if (cloneEmail) cloneEmail.setAttribute("href", "mailto:" + state.profile.email);
+        const cloneLi = clone.querySelector("#contact-linkedin-link");
+        if (cloneLi) cloneLi.setAttribute("href", state.profile.linkedin);
+
+        // Bake updated state JSON into embedded script tag
+        const dataScript = clone.querySelector("#portfolio-data");
+        if (dataScript) {
+          const safeJson = JSON.stringify(state, null, 2).replace(/<\/script/gi, "<\\/script");
+          dataScript.textContent = "\n" + safeJson + "\n  ";
+        }
+
+        const htmlString = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Downloaded clean index.html (Edit Mode OFF).");
+      }
+
+      // Copy helper with fallback
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (err) {
+          showToast("Select and copy manually.");
+        }
+        ta.remove();
+      }
+
+      // Toolbar & Header Listeners
+      document.getElementById("toggle-edit-btn").addEventListener("click", () => setEditMode(!isEditMode));
+      document.getElementById("tb-done").addEventListener("click", () => setEditMode(false));
+      document.getElementById("tb-save").addEventListener("click", () => persistState(false));
+      document.getElementById("tb-export").addEventListener("click", exportStandaloneHtml);
+      document.getElementById("tb-reset").addEventListener("click", openResetModal);
+      document.getElementById("tb-add-project").addEventListener("click", openAddProjectModal);
+      document.getElementById("tb-add-exp").addEventListener("click", openAddExpModal);
+      document.getElementById("add-project-btn").addEventListener("click", openAddProjectModal);
+      document.getElementById("add-exp-btn").addEventListener("click", openAddExpModal);
+      document.getElementById("add-skill-group-btn").addEventListener("click", openAddSkillGroupModal);
+
+      // Resume button
+      document.getElementById("download-resume-btn").addEventListener("click", () => {
+        if (state.profile.resumeUrl) {
+          window.open(state.profile.resumeUrl, "_blank", "noopener,noreferrer");
+        } else {
+          window.print();
+        }
+      });
+
+      // Mobile menu
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", () => {
+        const open = mobileMenu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Copy email
+      document.getElementById("copy-email-btn").addEventListener("click", () => {
+        copyText(state.profile.email, "Email copied to clipboard.");
+      });
+
+      // Contact form
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cf-name").value.trim();
+        const from = document.getElementById("cf-email").value.trim();
+        const subject = document.getElementById("cf-subject").value.trim();
+        const message = document.getElementById("cf-message").value.trim();
+        const body = `Hi ${state.profile.name},\n\n${message}\n\n— ${name} (${from})`;
+        window.location.href = `mailto:${encodeURIComponent(state.profile.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast("Opening email draft...");
+      });
+
+      document.getElementById("copy-msg-btn").addEventListener("click", () => {
+        const name = document.getElementById("cf-name").value.trim() || "[Your Name]";
+        const subject = document.getElementById("cf-subject").value.trim() || "Mechanical Engineer Opportunity";
+        const message = document.getElementById("cf-message").value.trim() || "Hi Ariful, I'd love to connect.";
+        copyText(`Subject: ${subject}\n\n${message}\n\n— ${name}`, "Message draft copied.");
+      });
+
+      // Initial render (strictly Edit Mode OFF)
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
